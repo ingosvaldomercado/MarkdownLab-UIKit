@@ -123,7 +123,8 @@ final class CatalogViewController: UIViewController {
           return true
         })
     }
-    accessories.append(.disclosureIndicator())
+    // The default arrow turns white when the row is selected, and the tint is too light for it.
+    accessories.append(.disclosureIndicator(options: .init(tintColor: .secondaryLabel)))
     cell.accessories = accessories
     cell.accessibilityCustomActions = actions
   }
