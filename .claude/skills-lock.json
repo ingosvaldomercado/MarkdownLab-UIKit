@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "swift-testing-pro": {
+      "commit": "2d6bba14a3c8bf3694f218b92fffe617c41ae43e",
+      "computedHash": "9b4907e1b8fe535b8626a2bf40e7b2857d76f61cec9b2e112e186f62d4a05e20",
+      "skillPath": "swift-testing-pro/SKILL.md",
+      "source": "twostraws/Swift-Testing-Agent-Skill",
+      "sourceType": "github"
+    },
+    "swift-uikit-skill": {
+      "commit": "8242b5b513916467b768270e8a14d8cc03f8c42f",
+      "computedHash": "ff002696f945cdb11584e7c9a61074da407d9fc3653bb593df7aa6d1ed3ab285",
+      "skillPath": "SKILL.md",
+      "source": "Lakr233/Swift-UIKit-Skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

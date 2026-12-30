@@ -1,0 +1,51 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcarchive
+*.xcresult
+
+# Swift Package Manager. Package.resolved is versioned on purpose: it pins transitive packages.
+.build/
+.swiftpm/
+Packages/
+
+# Ruby and fastlane
+.bundle/
+**/vendor/bundle/
+**/fastlane/README.md
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/screenshots/**/*.png
+**/fastlane/test_output/
+
+# Secrets and signing
+.env
+.env.*
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.certSigningRequest
+
+# Local tool settings
+.claude/settings.local.json
+.idea/
+.vscode/
+*.swp
