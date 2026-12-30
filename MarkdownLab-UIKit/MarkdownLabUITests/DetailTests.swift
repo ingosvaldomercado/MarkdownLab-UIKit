@@ -14,11 +14,32 @@ final class DetailTests: XCTestCase {
   private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
   private var status: XCUIElement { app.staticTexts["status"] }
 
-  private func openFoundation() {
-    let cell = app.cells["library-foundation"]
+  private func openFoundation() { open("foundation", title: "Foundation") }
+
+  private func open(_ library: String, title: String) {
+    let cell = app.cells["library-\(library)"]
     XCTAssertTrue(cell.waitForExistence(timeout: 10))
     cell.tap()
-    XCTAssertTrue(app.navigationBars["Foundation"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 10))
+  }
+
+  private func scrollDetail(to element: XCUIElement) {
+    for _ in 0..<15 where !(element.exists && element.isHittable) {
+      // Dragged from the margin, so the preview does not take the gesture.
+      let detail = app.scrollViews["detail"]
+      let start = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.8))
+      let end = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.35))
+      start.press(forDuration: 0.05, thenDragTo: end)
+    }
+  }
+
+  private func waitForSafari() {
+    let safari = app.otherElements["TopBrowserBar"]
+    let done = app.buttons["Done"]
+    let close = app.buttons["Close"]
+    let opened = NSPredicate { _, _ in safari.exists || done.exists || close.exists }
+    wait(for: [expectation(for: opened, evaluatedWith: nil)], timeout: 15)
+    XCTAssertEqual(app.state, .runningForeground)
   }
 
   private func choose(_ fixture: String) {
@@ -80,13 +101,7 @@ final class DetailTests: XCTestCase {
       "Swift Package Manager",
     ] {
       let header = app.staticTexts[title]
-      for _ in 0..<12 where !(header.exists && header.isHittable) {
-        // Dragged from the margin, so the preview does not take the gesture.
-        let detail = app.scrollViews["detail"]
-        let start = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.8))
-        let end = detail.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.35))
-        start.press(forDuration: 0.05, thenDragTo: end)
-      }
+      scrollDetail(to: header)
       XCTAssertTrue(header.isHittable, "\(title) is out of reach")
     }
   }
@@ -97,11 +112,18 @@ final class DetailTests: XCTestCase {
     XCTAssertTrue(link.waitForExistence(timeout: 10))
     for _ in 0..<5 where !link.isHittable { app.textViews.firstMatch.swipeUp(velocity: .slow) }
     link.tap()
-    let safari = app.otherElements["TopBrowserBar"]
-    let done = app.buttons["Done"]
-    let close = app.buttons["Close"]
-    let opened = NSPredicate { _, _ in safari.exists || done.exists || close.exists }
-    wait(for: [expectation(for: opened, evaluatedWith: nil)], timeout: 15)
-    XCTAssertEqual(app.state, .runningForeground)
+    waitForSafari()
+  }
+
+  func testMarkdownViewRendersAndOpensItsRepository() {
+    open("markdownview", title: "MarkdownView")
+    waitForStatus("label BEGINSWITH 'Render call'")
+    choose("Full")
+    waitForStatus("label BEGINSWITH 'Render call'")
+    let repository = app.buttons["Open repository"]
+    scrollDetail(to: repository)
+    XCTAssertTrue(app.staticTexts["https://github.com/Lakr233/MarkdownView"].exists)
+    repository.tap()
+    waitForSafari()
   }
 }

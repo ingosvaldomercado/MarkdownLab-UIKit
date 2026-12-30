@@ -1,6 +1,6 @@
 # Phase 3: the other libraries
 
-Status: next.
+Status: in progress. MarkdownView is done.
 
 Run phase 3 of `MarkdownLab-UIKit/PLAN.md`. Follow the shared workflow and permissions in
 `INITIAL_PROMPT.md`.

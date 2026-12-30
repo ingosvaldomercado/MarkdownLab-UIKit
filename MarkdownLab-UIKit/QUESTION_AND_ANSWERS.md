@@ -21,3 +21,4 @@
 | iOS 16 and 17 have no simulator installed (the oldest is 18.1) | Pending |
 | The GitHub workflow has never run, because nothing is pushed | Pending |
 | Emoji appear as `?` boxes in the iOS 26.3.1 simulator, also in a plain `UILabel`. iOS 18.2 draws them correctly | Simulator problem, not a library result. Check on a device |
+| MarkdownView gives VoiceOver no text. Do we add our own accessible text to its preview? | Not added, because it would hide a real limit of the library. The Source view can be read. Waiting for your decision |

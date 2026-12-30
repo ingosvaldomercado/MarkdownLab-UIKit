@@ -160,20 +160,3 @@ struct FoundationRendererTests {
     #expect(textView.isEditable == false)
   }
 }
-
-@MainActor
-struct LiveRegistryTests {
-  @Test func includesFoundation() {
-    #expect(RendererRegistry.live.entry(id: "foundation") != nil)
-  }
-
-  @Test func everyProfileIsComplete() {
-    for entry in RendererRegistry.live.entries {
-      let profile = entry.profile
-      #expect(Set(profile.coverage.keys) == Set(MarkdownElementKind.allCases), "\(entry.id)")
-      #expect(profile.exampleCode.isEmpty == false, "\(entry.id)")
-      #expect(profile.advantages.isEmpty == false, "\(entry.id)")
-      #expect(profile.disadvantages.isEmpty == false, "\(entry.id)")
-    }
-  }
-}

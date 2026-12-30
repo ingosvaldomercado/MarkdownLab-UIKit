@@ -34,6 +34,7 @@ struct RendererRegistry: Sendable {
 extension RendererRegistry {
   /// Every library included in the app.
   @MainActor static let live = RendererRegistry(entries: [
-    RendererEntry(FoundationRenderer.self, profile: .foundation)
+    RendererEntry(FoundationRenderer.self, profile: .foundation),
+    RendererEntry(MarkdownViewRenderer.self, profile: .markdownView),
   ])
 }
