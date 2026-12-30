@@ -11,7 +11,8 @@ Every library in the "Active" table appears in the Catalog and renders the same 
 
 ## Order
 
-One library at a time. Stop for my OK after each one.
+One library at a time, each on its own branch from `main`. Stop for my OK after each one, and start
+the next one when its PR is merged on the site.
 
 1. MarkdownView
 2. MarkdownDisplayView
@@ -32,7 +33,9 @@ The packages are already pinned in the Xcode project. Do not change their versio
 6. Judge coverage by what appears on screen, with the same criteria used for Foundation.
 7. Check it on iPhone and iPad, in light and dark mode, and at the largest text size.
 8. Add its column to `docs/RESULTS.md`. Time, memory and cache stay "pending" until phase 5.
-9. Commit it separately.
+9. Do not add our own VoiceOver text to the preview. Record what the library exposes in
+   `docs/RESULTS.md`.
+10. Commit it separately.
 
 ## Done when
 

@@ -39,5 +39,6 @@ Work in this order, one phase at a time. Each phase has its own prompt.
 - You may add the packages in the "Active" table, at those exact versions.
   Ask before adding anything else.
 - Commit locally without asking. I push to the remote myself.
+- Never merge into `main` locally. Each branch goes through a PR that I approve on the site.
 - Run the `beta` and `release` lanes only when I ask for it, as CI_CD.md says.
 - Mark measurements you did not take as "pending".
